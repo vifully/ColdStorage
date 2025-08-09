@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class CameraManager : MonoBehaviour
 {
+
+    public Transform playerTransform;
     [SerializeField] private PlayerManager playerManager; 
     [SerializeField] private Transform cameraTransform;
 
@@ -9,16 +11,17 @@ public class CameraManager : MonoBehaviour
     private Vector3 cameraOnset;
 
     [SerializeField] private float MouseSensitivity = 100f; 
-    private float xRotation = 0f; 
+    private float xRotation = 0f;
 
-        private void Start()
-{
-            cameraOnset = new Vector3(0f, 1.6f, 0f);
-            cameraMoveSpeed = 100f;
+    private void Start()
+    {
+        cameraOnset = new Vector3(0f, 16f, 1.5f);
+        cameraMoveSpeed = 100f;
 
-            playerManager.cameraTransform = cameraTransform;
+        playerManager.cameraTransform = cameraTransform;
 
-            Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = true; 
 }
 
        
@@ -40,13 +43,9 @@ public class CameraManager : MonoBehaviour
        }
        
         private void followPlayer () {
-        // figure out where the camera should be
-        Vector3 cameraEndPosition = playerManager.playerTransform.position + cameraOnset;
-
-        //move the camera to the correct position
+    
+        Vector3 cameraEndPosition = playerManager.playerTransform.position + playerManager.playerTransform.rotation * cameraOnset;
         cameraTransform.position = Vector3.Lerp (cameraTransform.position, cameraEndPosition, Time.deltaTime * cameraMoveSpeed);
-
-        Debug.Log("Camera pos: " + cameraTransform.position);
 
     } 
 }
