@@ -60,4 +60,15 @@ public class Dialouge : MonoBehaviour
             Debug.Log("Dialogue ended.");
         }
     }
+
+    public void ShowMessage(string[] newLines)
+    {
+        dialougeLines = newLines;
+        index = 0;
+        gameObject.SetActive(true);   
+        textComponent.text = string.Empty;
+        StopAllCoroutines();
+        StartCoroutine(TypeLine());
+    }
 }
+

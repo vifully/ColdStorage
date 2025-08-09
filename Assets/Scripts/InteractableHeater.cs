@@ -3,13 +3,13 @@ using System.Collections;
 
 public class InteractableHeater : MonoBehaviour
 {
-    public PlayerTemperature playerTemperature; // player's temp script
-    public Inventory playerInventory;           // player's inventory
+    public PlayerTemperature playerTemperature; 
+    public Inventory playerInventory;           
+    public PickupMessageUI pickupMessageUI;    
 
     public float heatAmountPerSecond = 20f;
-    public float heatingDuration = 2f;          // seconds heater stays on
-    public float cooldownDuration = 10f;        // seconds before heater can be used again
-
+    public float heatingDuration = 2f;         
+    public float cooldownDuration = 10f;       
     private bool isHeating = false;
     private bool canUse = true;
 
@@ -17,18 +17,24 @@ public class InteractableHeater : MonoBehaviour
     {
         if (!canUse)
         {
-            Debug.Log("Heater is cooling down, wait...");
+            Debug.Log("heater is cooling down, wait...");
+            if (pickupMessageUI != null)
+                pickupMessageUI.ShowMessage("heater is cooling down, please wait.");
             return;
         }
 
-        if (playerInventory.hasKey)
+        if (playerInventory != null && playerInventory.hasKey)
         {
-            Debug.Log("Heater activated. Warming up...");
+            Debug.Log("heater activated. warming up...");
+            if (pickupMessageUI != null)
+                pickupMessageUI.ShowMessage("heater turned on. You feel warmer!");
             StartCoroutine(HeatCycle());
         }
         else
         {
-            Debug.Log("You need a key to use the heater.");
+            Debug.Log("you need a key to use the heater.");
+            if (pickupMessageUI != null)
+                pickupMessageUI.ShowMessage("you need a key to use this heater.");
         }
     }
 

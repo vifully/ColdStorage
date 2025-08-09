@@ -52,6 +52,8 @@
     <Compile Include="Assets\Scripts\ClickManager.cs" />
     <Compile Include="Assets\Scripts\PlayerInteractions.cs" />
     <Compile Include="Assets\Scripts\PlayerManager.cs" />
+    <Compile Include="Assets\Scripts\InteractablePacking.cs" />
+    <Compile Include="Assets\Scripts\PickupMessageUI.cs" />
     <Compile Include="Assets\Scripts\PlayerTemperature.cs" />
     <Compile Include="Assets\Scripts\Dialouge.cs" />
     <Compile Include="Assets\Scripts\MainMenu.cs" />
@@ -60,7 +62,6 @@
     <Compile Include="Assets\Scripts\StartupPopup.cs" />
     <Compile Include="Assets\Scripts\Inventory.cs" />
     <Compile Include="Assets\Scripts\CameraManager.cs" />
-    <Compile Include="Assets\Scripts\NewMonoBehaviourScript.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

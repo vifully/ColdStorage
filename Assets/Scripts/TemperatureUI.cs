@@ -10,7 +10,7 @@ public class TemperatureNumberUI : MonoBehaviour
     {
         if (playerTemperature != null && temperatureText != null)
         {
-            temperatureText.text = "temp: " + playerTemperature.currentTemperature.ToString("F2");
+            temperatureText.text = "temp: " + playerTemperature.currentTemperature.ToString("F1");
 
         }
     }
