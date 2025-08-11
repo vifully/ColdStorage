@@ -8,7 +8,7 @@ public class InteractableHeater : MonoBehaviour
     public PickupMessageUI pickupMessageUI;    
 
     public float heatAmountPerSecond = 20f;
-    public float heatingDuration = 2f;         
+    public float heatingDuration = 5f;         
     public float cooldownDuration = 10f;       
     private bool isHeating = false;
     private bool canUse = true;

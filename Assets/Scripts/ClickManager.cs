@@ -3,21 +3,20 @@ using UnityEngine.UI;  // For UI elements
 
 public class ClickManager : MonoBehaviour
 {
-    public Camera playerCamera;  // Drag your player camera here in inspector
-    public float maxDistance = 5f; // Max distance to click/interact with objects
+    public Camera playerCamera;  
+    public float maxDistance = 5f;
 
-    public Text messageText; // UI Text element to display messages
+    public Text messageText; 
 
     private void Start()
     {
-        // Hide message at start
         if (messageText != null)
             messageText.gameObject.SetActive(false);
     }
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0)) // Left mouse button click
+        if (Input.GetMouseButtonDown(0)) 
         {
             Ray ray = playerCamera.ScreenPointToRay(Input.mousePosition);
             RaycastHit hit;
@@ -26,7 +25,6 @@ public class ClickManager : MonoBehaviour
             {
                 if (hit.collider.CompareTag("Clickable"))
                 {
-                    // Trigger event
                     OnBoxClicked();
                 }
             }
@@ -40,11 +38,9 @@ public class ClickManager : MonoBehaviour
             messageText.text = "You have received a key!";
             messageText.gameObject.SetActive(true);
             CancelInvoke(nameof(HideMessage));
-            Invoke(nameof(HideMessage), 3f); // Hide message after 3 seconds
+            Invoke(nameof(HideMessage), 3f);
         }
 
-        // You can add other logic here, e.g. add key to inventory
-        Debug.Log("Box clicked - key received!");
     }
 
     void HideMessage()

@@ -12,8 +12,7 @@ public class PlayerTemperature : MonoBehaviour
 
     void Update()
     {
-        // Decrease 0.025 per second (which is 0.1 every 4 seconds)
-        currentTemperature -= 0.025f * Time.deltaTime;
+        currentTemperature -= 2f * Time.deltaTime;
         currentTemperature = Mathf.Clamp(currentTemperature, 0f, maxTemperature);
     }
 }

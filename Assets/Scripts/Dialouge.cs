@@ -9,9 +9,19 @@ public class Dialouge : MonoBehaviour
     public float textSpeed;
     private int index;
 
+    private static bool hasPlayed = false;
+
     void Start()
     {
         textComponent.text = string.Empty;
+
+        if (hasPlayed)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        hasPlayed = true;
         StartDialouge();
     }
 
@@ -65,10 +75,9 @@ public class Dialouge : MonoBehaviour
     {
         dialougeLines = newLines;
         index = 0;
-        gameObject.SetActive(true);   
+        gameObject.SetActive(true);
         textComponent.text = string.Empty;
         StopAllCoroutines();
         StartCoroutine(TypeLine());
     }
 }
-

@@ -17,7 +17,6 @@ public class PlayerInteraction : MonoBehaviour
             {
                 Debug.Log("Hit: " + hit.collider.name);
 
-                // Check for InteractableBox
                 InteractableBox box = hit.collider.GetComponent<InteractableBox>();
                 if (box != null)
                 {
